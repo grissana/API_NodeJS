@@ -1,0 +1,32 @@
+# ติดตั้ง: sudo cp deploy/factory-api.service /etc/systemd/system/
+#          sudo systemctl daemon-reload && sudo systemctl enable --now factory-api
+# TODO: แก้ path /opt/factory_api และ User ให้ตรงกับเครื่อง (ห้ามใช้ root)
+[Unit]
+Description=Factory API
+After=network-online.target mysql.service mariadb.service tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=factory
+Group=factory
+WorkingDirectory=/opt/factory_api
+EnvironmentFile=/opt/factory_api/.env
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+# ทางเลือก A (แนะนำ): Cloudflare Tunnel ไม่ต้องเปิดพอร์ตที่ router และซ่อน IP บ้าน
+# TODO: ใส่ tunnel id / ชื่อโดเมนจริง ตามขั้นตอน `cloudflared tunnel create factory-api`
+tunnel: <TUNNEL_ID>
+credentials-file: /home/factory/.cloudflared/<TUNNEL_ID>.json
+
+ingress:
+  - hostname: api.example.com
+    service: http://127.0.0.1:3000
+  - service: http_status:404
+# แนะนำเพิ่ม Cloudflare Access / WAF rules หน้า hostname นี้อีกชั้น

@@ -1,0 +1,27 @@
+{
+  "name": "factory_api",
+  "version": "1.0.0",
+  "description": "Factory machines API (Express + MySQL) - private/public exposure modes",
+  "main": "src/server.js",
+  "private": true,
+  "engines": { "node": ">=18.3" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js",
+    "audit": "npm audit --omit=dev",
+    "key:create": "node scripts/create-api-key.js",
+    "key:revoke": "node scripts/revoke-api-key.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^8.0.0",
+    "mysql2": "^3.11.0",
+    "pino": "^9.4.0",
+    "pino-http": "^10.3.0",
+    "zod": "^3.23.8"
+  }
+}

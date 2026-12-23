@@ -1,0 +1,14 @@
+# ทางเลือก B: reverse proxy + HTTPS อัตโนมัติ
+# TODO: เปลี่ยน api.example.com เป็นโดเมนจริง (DNS ชี้มาที่ IP บ้าน + port forward 80/443 ที่ router)
+api.example.com {
+    encode gzip
+    reverse_proxy 127.0.0.1:3000 {
+        header_up X-Forwarded-Proto {scheme}
+    }
+    header {
+        -Server
+    }
+    log {
+        output file /var/log/caddy/factory-api.log
+    }
+}
